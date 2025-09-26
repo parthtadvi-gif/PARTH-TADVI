@@ -1,1 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parthkumar Tadvi - Management Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Slate 50 */
+            color: #0f172a; /* Slate 900 */
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.7); /* Slate 200 */
+        }
+        .card-hover-effect {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e2e8f0; /* Slate 200 */
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 0 40px;
+            margin-bottom: 3rem; /* Spacing between timeline items */
+        }
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 20px;
+            text-align: right;
+        }
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 60px;
+            text-align: left;
+        }
+        .timeline-dot {
+            position: absolute;
+            top: 20px;
+            width: 16px;
+            height: 16px;
+            background-color: #38bdf8; /* Sky 400 */
+            border-radius: 50%;
+            border: 3px solid #f8fafc; /* Slate 50 */
+        }
+         .timeline-item:nth-child(odd) .timeline-dot {
+            right: -8px;
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -8px;
+        }
+        /* Styles for scroll animations */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="sticky top-0 left-0 right-0 z-50 glassmorphism shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-slate-800">Parthkumar Tadvi</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-slate-600 hover:text-sky-500 transition-colors duration-300">About</a>
+                <a href="#experience" class="text-slate-600 hover:text-sky-500 transition-colors duration-300">Experience</a>
+                <a href="#skills" class="text-slate-600 hover:text-sky-500 transition-colors duration-300">Skills</a>
+                <a href="#projects" class="text-slate-600 hover:text-sky-500 transition-colors duration-300">Projects</a>
+            </div>
+            <a href="#contact" class="hidden md:block bg-sky-500 hover:bg-sky-600 text-white font-semibold py-2 px-4 rounded-lg transition-transform duration-300 hover:scale-105">Contact Me</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="about" class="relative py-20 lg:py-32 overflow-hidden">
+        <canvas id="hero-canvas" class="absolute top-0 left-0 w-full h-full opacity-20 z-0"></canvas>
+        <div class="relative z-10 container mx-auto px-6">
+            <div class="grid md:grid-cols-5 gap-12 items-center">
+                <div class="md:col-span-2">
+                    <img src="https://i.imgur.com/hY4oJ1g.jpeg" alt="Parthkumar Tadvi" class="rounded-full shadow-2xl w-full max-w-sm mx-auto">
+                </div>
+                <div class="md:col-span-3">
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900">Parthkumar Tadvi</h1>
+                    <p class="mt-2 text-xl font-semibold text-sky-600">B.Tech (Mechanical) Graduate | Management Professional</p>
+                    <p class="mt-6 text-lg text-slate-600">
+                        With a zest for learning and improving myself and my surroundings, I wish to use my skills to refine the technologies around me. I am an Industry Engagement Executive with experience in incubation, intellectual property rights, and R&D.
+                    </p>
+                    <div class="mt-8">
+                        <a href="#contact" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-transform duration-300 hover:scale-105 inline-block">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Wrapper -->
+    <main>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-20 lg:py-32 bg-slate-100">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-slate-900">Work Experience</h2>
+                    <p class="mt-4 text-slate-600 max-w-2xl mx-auto">A timeline of my professional journey and key roles.</p>
+                </div>
+                <div class="relative timeline">
+                    <!-- Timeline Item 1 -->
+                    <div class="timeline-item reveal-on-scroll">
+                        <div class="timeline-dot"></div>
+                        <div class="p-6 bg-white rounded-lg shadow-md border border-slate-200">
+                            <p class="font-semibold text-sky-600">2025 - Present</p>
+                            <h3 class="text-xl font-bold mt-1">Executive - Industry Engagement</h3>
+                            <p class="text-slate-700 font-medium mb-2">IIT Gandhinagar, Research Park</p>
+                            <ul class="list-disc list-inside text-slate-600 space-y-1">
+                                <li>Incubation Support</li>
+                                <li>Intellectual Property Rights (IPR) Management</li>
+                            </ul>
+                        </div>
+                    </div>
+                     <!-- Timeline Item 2 -->
+                    <div class="timeline-item reveal-on-scroll">
+                        <div class="timeline-dot"></div>
+                        <div class="p-6 bg-white rounded-lg shadow-md border border-slate-200">
+                            <p class="font-semibold text-sky-600">2023 - 2025</p>
+                            <h3 class="text-xl font-bold mt-1">Engineer</h3>
+                            <p class="text-slate-700 font-medium mb-2">Greenway Infra PVT LTD</p>
+                            <ul class="list-disc list-inside text-slate-600 space-y-1">
+                                <li>Research and Development</li>
+                                <li>Production Engineering</li>
+                                <li>Sales and Survey Team Contribution</li>
+                            </ul>
+                        </div>
+                    </div>
+                     <!-- Timeline Item 3 -->
+                    <div class="timeline-item reveal-on-scroll">
+                        <div class="timeline-dot"></div>
+                         <div class="p-6 bg-white rounded-lg shadow-md border border-slate-200">
+                            <p class="font-semibold text-sky-600">6 Month Internship</p>
+                            <h3 class="text-xl font-bold mt-1">Research Assistance</h3>
+                            <p class="text-slate-700 font-medium mb-2">CRDT Department, IIT Delhi</p>
+                            <ul class="list-disc list-inside text-slate-600 space-y-1">
+                                <li>Bio Coal Preparation & Analysis</li>
+                                <li>Worked with TGA, FTIR, SEM, XRD</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Timeline Item 4 -->
+                    <div class="timeline-item reveal-on-scroll">
+                        <div class="timeline-dot"></div>
+                         <div class="p-6 bg-white rounded-lg shadow-md border border-slate-200">
+                            <p class="font-semibold text-sky-600">2 Week Internship</p>
+                            <h3 class="text-xl font-bold mt-1">Electric and Mechanical Intern</h3>
+                            <p class="text-slate-700 font-medium mb-2">Sardar Sarovar Hydro Electric Project</p>
+                            <ul class="list-disc list-inside text-slate-600 space-y-1">
+                                <li>Taking Measurements</li>
+                                <li>Operator (With Guide)</li>
+                                <li>Maintenance Support</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Timeline Item 5 -->
+                    <div class="timeline-item reveal-on-scroll">
+                        <div class="timeline-dot"></div>
+                         <div class="p-6 bg-white rounded-lg shadow-md border border-slate-200">
+                            <p class="font-semibold text-sky-600">1 Year</p>
+                            <h3 class="text-xl font-bold mt-1">Founder</h3>
+                            <p class="text-slate-700 font-medium mb-2">Twisted Truth Production</p>
+                            <ul class="list-disc list-inside text-slate-600 space-y-1">
+                                <li>Created content for spreading awareness</li>
+                                <li>Provided digital marketing services</li>
+                                <li>Trained freshers</li>
+                            </ul>
+                        </div>
+                    </div>
+                     <!-- Timeline Item 6 -->
+                    <div class="timeline-item reveal-on-scroll">
+                        <div class="timeline-dot"></div>
+                         <div class="p-6 bg-white rounded-lg shadow-md border border-slate-200">
+                            <p class="font-semibold text-sky-600">2020 - Present</p>
+                            <h3 class="text-xl font-bold mt-1">Event Manager & Graphic Designer</h3>
+                            <p class="text-slate-700 font-medium mb-2">Khwahishein - The Studio, Surat</p>
+                             <ul class="list-disc list-inside text-slate-600 space-y-1">
+                                <li>Core member of the event management team.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Expertise Section -->
+        <section id="skills" class="py-20 lg:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-slate-900">Skills & Expertise</h2>
+                    <p class="mt-4 text-slate-600 max-w-2xl mx-auto">A collection of my technical and managerial skills.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 max-w-5xl mx-auto">
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center font-semibold text-slate-700 card-hover-effect reveal-on-scroll">Biochar Reactors</div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center font-semibold text-slate-700 card-hover-effect reveal-on-scroll">Solidworks</div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center font-semibold text-slate-700 card-hover-effect reveal-on-scroll">Blender</div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center font-semibold text-slate-700 card-hover-effect reveal-on-scroll">Python (Basic)</div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center font-semibold text-slate-700 card-hover-effect reveal-on-scroll">Premiere Pro</div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center font-semibold text-slate-700 card-hover-effect reveal-on-scroll">MS Office</div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center font-semibold text-slate-700 card-hover-effect reveal-on-scroll">Event Management</div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center font-semibold text-slate-700 card-hover-effect reveal-on-scroll">Graphic Design</div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center font-semibold text-slate-700 card-hover-effect reveal-on-scroll">Digital Marketing</div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center font-semibold text-slate-700 card-hover-effect reveal-on-scroll">Renewable Energy</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 lg:py-32 bg-slate-100">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-slate-900">Key Projects</h2>
+                    <p class="mt-4 text-slate-600 max-w-2xl mx-auto">A selection of projects I've worked on.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-md card-hover-effect reveal-on-scroll flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">3D Printed Prosthetic Hand</h3>
+                            <p class="text-slate-600">Designed and developed fingers and palm components for a functional prosthetic hand using 3D printing technology.</p>
+                        </div>
+                        <div class="mt-4">
+                            <button class="generate-details-btn w-full bg-sky-100 text-sky-700 font-semibold py-2 px-4 rounded-lg text-sm hover:bg-sky-200 transition-colors duration-300">
+                                ✨ Elaborate with AI
+                            </button>
+                        </div>
+                    </div>
+                     <div class="bg-white p-8 rounded-lg shadow-md card-hover-effect reveal-on-scroll flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Horizontal Pyrolysis Reactor</h3>
+                            <p class="text-slate-600">Designed a horizontal pyrolysis reactor for a pilot project focused on bio-coal preparation.</p>
+                        </div>
+                         <div class="mt-4">
+                            <button class="generate-details-btn w-full bg-sky-100 text-sky-700 font-semibold py-2 px-4 rounded-lg text-sm hover:bg-sky-200 transition-colors duration-300">
+                                ✨ Elaborate with AI
+                            </button>
+                        </div>
+                    </div>
+                     <div class="bg-white p-8 rounded-lg shadow-md card-hover-effect reveal-on-scroll flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Inventory Management GUI</h3>
+                            <p class="text-slate-600">Developed a Graphical User Interface (GUI) for an inventory management system using Python.</p>
+                        </div>
+                         <div class="mt-4">
+                            <button class="generate-details-btn w-full bg-sky-100 text-sky-700 font-semibold py-2 px-4 rounded-lg text-sm hover:bg-sky-200 transition-colors duration-300">
+                                ✨ Elaborate with AI
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md card-hover-effect reveal-on-scroll flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Bio-Coal Preparation</h3>
+                            <p class="text-slate-600">Led a project on bio-coal preparation using pyrolysis and innovative correlation methods for analysis.</p>
+                        </div>
+                         <div class="mt-4">
+                            <button class="generate-details-btn w-full bg-sky-100 text-sky-700 font-semibold py-2 px-4 rounded-lg text-sm hover:bg-sky-200 transition-colors duration-300">
+                                ✨ Elaborate with AI
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md card-hover-effect reveal-on-scroll flex flex-col justify-between">
+                        <div>
+                           <h3 class="text-xl font-bold mb-2">Brake Design</h3>
+                           <p class="text-slate-600">Engineered a complete drum brake assembly with a two-shoe configuration, focusing on mechanical efficiency.</p>
+                        </div>
+                         <div class="mt-4">
+                            <button class="generate-details-btn w-full bg-sky-100 text-sky-700 font-semibold py-2 px-4 rounded-lg text-sm hover:bg-sky-200 transition-colors duration-300">
+                                ✨ Elaborate with AI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-800 text-slate-200">
+        <div class="container mx-auto px-6 py-12">
+            <div class="text-center">
+                 <h2 class="text-3xl font-bold text-white">Let's Connect</h2>
+                 <p class="mt-4 text-slate-300 max-w-2xl mx-auto">I'm always open to discussing new opportunities and collaborations. Feel free to reach out.</p>
+                 <div class="mt-8 space-y-2">
+                    <a href="mailto:parthtadvi506@gmail.com" class="text-sky-400 hover:text-sky-300 text-lg">parthtadvi506@gmail.com</a>
+                    <p class="text-slate-400">Phone: 8153928678 / 9687252723</p>
+                    <p class="text-slate-400">Dekai, Ekta Nagar. Nr. Statue of Unity</p>
+                 </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-slate-700 text-center text-slate-500 text-sm">
+                <p>&copy; 2025 Parthkumar Tadvi. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Details Modal -->
+    <div id="ai-modal" class="fixed inset-0 bg-black bg-opacity-60 z-50 hidden flex items-center justify-center p-4">
+        <div id="ai-modal-content" class="bg-white rounded-lg shadow-xl p-6 md:p-8 max-w-2xl w-full relative transform transition-all scale-95 opacity-0">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 text-3xl leading-none">&times;</button>
+            <h3 id="ai-modal-title" class="text-2xl font-bold text-slate-900 mb-4">AI-Generated Project Elaboration</h3>
+            <div id="ai-modal-body">
+                <!-- Loader -->
+                <div id="loader" class="flex justify-center items-center py-8">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-500"></div>
+                </div>
+                <!-- Content -->
+                <div id="ai-generated-text" class="text-slate-700 leading-relaxed prose max-w-none"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Three.js animation for the hero section
+        let scene, camera, renderer, shape;
+
+        function initThree() {
+            const container = document.getElementById('about');
+            const canvas = document.getElementById('hero-canvas');
+            if (!canvas || !container) return;
+
+            scene = new THREE.Scene();
+
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 5;
+
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+
+            const geometry = new THREE.IcosahedronGeometry(2.5, 0);
+            const material = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true });
+            shape = new THREE.Mesh(geometry, material);
+            scene.add(shape);
+
+            window.addEventListener('resize', onWindowResize, false);
+        }
+
+        function onWindowResize() {
+            const container = document.getElementById('about');
+            if (!container) return;
+            
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        let mouseX = 0;
+        let mouseY = 0;
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if(shape) {
+                // More responsive rotation based on mouse position
+                shape.rotation.y += 0.001 + (mouseX * 0.005);
+                shape.rotation.x += 0.001 + (mouseY * 0.005);
+            }
+
+            if(renderer && scene && camera){
+                 renderer.render(scene, camera);
+            }
+        }
+
+        initThree();
+        animate();
+
+        // Scroll-based animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const elementsToReveal = document.querySelectorAll('.reveal-on-scroll');
+        elementsToReveal.forEach(el => observer.observe(el));
+        
+        // Gemini API Feature
+        const modal = document.getElementById('ai-modal');
+        const modalContent = document.getElementById('ai-modal-content');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const generateButtons = document.querySelectorAll('.generate-details-btn');
+        const loader = document.getElementById('loader');
+        const aiGeneratedText = document.getElementById('ai-generated-text');
+        const modalTitle = document.getElementById('ai-modal-title');
+
+        const openModal = () => {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+            }, 10);
+        };
+
+        const closeModal = () => {
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        };
+        
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+
+        async function callGeminiAPI(projectTitle, projectDescription) {
+            const apiKey = ""; // This will be handled by the environment
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            const systemPrompt = "You are a professional technical writer and career coach. Your task is to elaborate on a project based on its title and a brief description. Write a single, professional paragraph of about 80-120 words. Focus on the potential skills demonstrated, such as problem-solving, technical expertise, design skills, and project management. Do not use markdown or lists. Keep the tone suitable for a portfolio. Do not repeat the title in your response.";
+            const userQuery = `Project Title: ${projectTitle}. Project Description: ${projectDescription}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+            
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API error: ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                return text || "No content generated.";
+            } catch (error) {
+                console.error("Error calling Gemini API:", error);
+                return "Failed to generate details. Please try again later.";
+            }
+        }
+
+
+        generateButtons.forEach(button => {
+            button.addEventListener('click', async (e) => {
+                const card = e.target.closest('.reveal-on-scroll');
+                const title = card.querySelector('h3').innerText;
+                const description = card.querySelector('p').innerText;
+
+                // Show modal and loader
+                aiGeneratedText.innerHTML = '';
+                loader.style.display = 'flex';
+                modalTitle.innerText = `Elaborating on: ${title}`;
+                openModal();
+                
+                const result = await callGeminiAPI(title, description);
+
+                // Hide loader and show result
+                loader.style.display = 'none';
+                aiGeneratedText.innerText = result;
+            });
+        });
+
+    </script>
+
+</body>
+</html>
 
